@@ -1,0 +1,64 @@
+<!DOCTYPES html>
+<html lamg="en">
+  <head>
+    <meta charser="UTF=8" />
+    <meta name="viewport" contebt="width=device-width, initial-scale=1.0" />
+    <title> Tool Stock Manager<title/>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; }
+        .row{ display: flex; gap: 8px; margin-bottom: 16px; }
+        input, button {padding:8px 12px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {border: 1px solid #odd; padding: 8px; test align: left; }
+        .low { color: #b00020; font-weight: bold; }
+        </style>
+      </head>
+      <body>
+        <h1>Tool stock manager</h1>
+        <div class="row">
+          <input id="name" placeholder="Tool name(e.g Soldering Iron)" />
+          <input id="qty" type="number" placeholder="Qty" min="0" />
+          <button onclick ="addTool()">Add/ update</button>
+        </div>
+        <table>
+          <thead>
+          <tr><th>Tool</th><th>Qty</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+        <script>
+          const KEY= "tools_v1";
+          let tools = JSON.parse(localStorage.getItem(KEY) || "[]");
+        function save() {localStorage.setItem(KEY , JSON,.stringfy(Tools )); render(); }
+          function addTool()
+          {
+            const name = document.getElementById("name").value.trim();
+            if(!name|| Number.isNaN(qty)) return;
+            else tools.push({name, qty });
+            document.getElementById("qty").value = "";
+            save();
+          }
+          function changeQty(i, d){
+             tools[i].qty = Math.max(0, tools[i].qty + d);
+            save();           
+          }
+          function render(){
+            const tbody = document.getElemntById("list");
+            tbody.innerHTML = tools.map(t, i) => '
+              <tr>
+              <td>${t.name}</td>
+            <td>${t.qty}</td>
+            <td class="${t.qty <5 ? 'low' : ''}">${t.qty < 5 ? 'low stock': 'OK'}</td>
+            <td>
+              <button onclick="changeQty(${i}, 1)">+1</button>
+            <button onlclick="changeQty(${i}, -1)">-1</button>
+            <button onclick="removeTool(${i})">Delete</button>
+              </td>
+              </tr>
+            ').join("");
+          }
+          render();
+        </script>
+      </body>
+    </html>
+          
